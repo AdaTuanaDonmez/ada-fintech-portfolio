@@ -1,0 +1,121 @@
+/* ─── Design tokens ─────────────────────────────────────────── */
+:root {
+  /* Ledger-ink palette: deep navy ground, warm paper, terminal green, signal amber */
+  --ink: #0a1f33;
+  --ink-2: #0f2942;
+  --ink-3: #16344f;
+  --paper: #f5f1e8;
+  --paper-dim: #e8e1d2;
+  --green: #1b7a5a;
+  --green-bright: #27a074;
+  --amber: #e8a838;
+  --rule: rgba(245, 241, 232, 0.14);
+  --rule-strong: rgba(245, 241, 232, 0.28);
+  --muted: rgba(245, 241, 232, 0.62);
+  --muted-2: rgba(245, 241, 232, 0.42);
+
+  --display: "Fraunces", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --wrap: 1160px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--amber); color: var(--ink); }
+
+/* Faint ledger-grid texture on the ground */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 58px 58px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+/* ─── Type utilities ────────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--amber);
+  display: inline-block;
+}
+
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+h2.section-title {
+  font-family: var(--display);
+  font-weight: 340;
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 18px 0 0;
+}
+
+.lead { color: var(--muted); max-width: 60ch; margin-top: 18px; font-size: 18px; }
+
+/* ─── Section rhythm ────────────────────────────────────────── */
+section { padding: clamp(72px, 9vw, 128px) 0; position: relative; }
+.section-head { margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* reveal-on-scroll */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+.btn {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 13px 22px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--green); color: var(--paper); }
+.btn.primary:hover { background: var(--green-bright); }
+.btn.ghost { border-color: var(--rule-strong); color: var(--paper); }
+.btn.ghost:hover { border-color: var(--amber); color: var(--amber); }
